@@ -391,7 +391,7 @@ class _ExpressionResolver:
       if op.is_custom_property:
         return value.get_custom_property(op.key)
       return value.__getattr__(op.key)
-    except:
+    except Exception:
       raise ValueError("ArtifactPropertyOperator failed to find property with "
                        f"key {op.key}.")
 
@@ -628,7 +628,7 @@ class _ExpressionResolver:
 
       # Drop fields that evaluate to None.
       if value is None:
-        if descriptor.label == descriptor_lib.FieldDescriptor.LABEL_REQUIRED:
+        if descriptor.is_required:
           raise ValueError(
               f"Placeholder for required field {field_name} resolved to None."
           )
@@ -651,7 +651,7 @@ class _ExpressionResolver:
             self._assign_proto_message(out_dict[k], v)
           else:
             out_dict[k] = v
-      elif descriptor.label == descriptor_lib.FieldDescriptor.LABEL_REPEATED:
+      elif descriptor.is_repeated:
         if not isinstance(value, list):
           raise ValueError(
               f"Expected list value for field {field_name}, but the placeholder"

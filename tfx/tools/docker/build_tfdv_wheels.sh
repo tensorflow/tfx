@@ -5,7 +5,7 @@ set -ex
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BUILD_DIR="/tmp/tfdv_build"
 TFDV_REPO="https://github.com/tensorflow/data-validation/"
-TFDV_TAG="r1.21.0"
+TFDV_TAG="r1.22.0"
 OUTPUT_DIR="${1:-.}"
 
 echo "Creating build directory..."

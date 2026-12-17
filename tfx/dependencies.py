@@ -54,18 +54,18 @@ def select_constraint(default, nightly=None, git_master=None):
 
 def make_pipeline_sdk_required_install_packages():
     return [
-        "absl-py>=0.9,<2.0.0",
+        "absl-py>=0.9,<3.0.0",
         "ml-metadata"
         + select_constraint(
             # LINT.IfChange
-            default=">=1.21.0,<1.22.0",
+            default=">=1.22.0,<1.23.0",
             # LINT.ThenChange(tfx/workspace.bzl)
-            nightly=">=1.21.0",
+            nightly=">=1.22.0.dev",
             git_master="@git+https://github.com/google/ml-metadata@master",
         ),
         "packaging>=22",
         "portpicker>=1.3.1,<2",
-        "protobuf>=6.0.0,<7.0.0",
+        "protobuf>=6.31.1,<8.0.0",
         "docker>=7,<8",
         "google-apitools>=0.5,<1",
         "google-api-python-client>=1.8,<2",
@@ -91,14 +91,16 @@ def make_required_install_packages():
         "kubernetes>=10.0.1,<27",
         "numpy>=1.16,<3",
         "pyarrow>=10,<19; python_version < '3.13'",
-        "pyarrow>=18,<19; python_version >= '3.13'",
+        "pyarrow>=18,<19; python_version == '3.13'",
+        "pyarrow>=22; python_version >= '3.14'",
         # TODO: b/358471141 - Orjson 3.10.7 breaks TFX OSS tests.
         # Unpin once the issue with installation is resolved.
         "orjson!=3.10.7",
         # TODO(b/332616741): Scipy version 1.13 breaks the TFX OSS test.
         # Unpin once the issue is resolved.
         "scipy<2",
-        "scikit-learn==1.5.2",
+        "scikit-learn==1.5.2; python_version < '3.14'",
+        "scikit-learn>=1.6,<2; python_version >= '3.14'",
         # TODO(b/291837844): Pinned pyyaml to 5.3.1.
         # Unpin once the issue with installation is resolved.
         "pyyaml>=6,<7",
@@ -106,32 +108,34 @@ def make_required_install_packages():
         # Pip might stuck in a TF 1.15 dependency although there is a working
         # dependency set with TF 2.x without the sync.
         # pylint: disable=line-too-long
-        "tensorflow" + select_constraint(">=2.21.0,<2.22"),
+        "tensorflow" + select_constraint(">=2.22.0,<2.23"),
+        # TensorBoard was decoupled from TensorFlow in TF 2.22.0.
+        "tensorboard>=2.22.0,<2.23.0",
         # pylint: enable=line-too-long
         "tensorflow-hub>=0.15.0,<0.16",
         "tensorflow-data-validation"
         + select_constraint(
-            default=">=1.21.0,<1.22.0",
-            nightly=">=1.21.0",
+            default=">=1.22.0,<1.23.0",
+            nightly=">=1.22.0.dev",
             git_master="@git+https://github.com/tensorflow/data-validation@master",
         ),
         "tensorflow-model-analysis"
         + select_constraint(
-            default=">=0.52.0,<0.53.0",
-            nightly=">=0.52.0",
+            default=">=0.53.0,<0.54.0",
+            nightly=">=0.53.0.dev",
             git_master="@git+https://github.com/tensorflow/model-analysis@master",
         ),
-        "tensorflow-serving-api>=2.19.1,<2.22",
+        "tensorflow-serving-api>=2.22.0,<2.23",
         "tensorflow-transform"
         + select_constraint(
-            default=">=1.21.0,<1.22.0",
-            nightly=">=1.21.0",
+            default=">=1.22.0,<1.23.0",
+            nightly=">=1.22.0.dev",
             git_master="@git+https://github.com/tensorflow/transform@master",
         ),
         "tfx-bsl"
         + select_constraint(
-            default=">=1.21.0,<1.22.0",
-            nightly=">=1.21.0",
+            default=">=1.22.0,<1.23.0",
+            nightly=">=1.22.0.dev",
             git_master="@git+https://github.com/tensorflow/tfx-bsl@master",
         ),
     ]
@@ -197,8 +201,8 @@ def make_extra_packages_tf_ranking():
     return [
         "struct2tensor"
         + select_constraint(
-            default=">=0.52.0,<0.53.0",
-            nightly=">=0.52.0",
+            default=">=0.53.0,<0.54.0",
+            nightly=">=0.53.0.dev",
             git_master="@git+https://github.com/google/struct2tensor@master",
         ),
     ]

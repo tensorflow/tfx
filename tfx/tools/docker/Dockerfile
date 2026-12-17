@@ -188,7 +188,7 @@ RUN python -m pip install --upgrade pip setuptools==82.0.0 wheel \
     find /opt/conda -name "*.go" -delete || true && \
     apt-get autoremove -y && \
     apt-get clean && \
-    python -m pip install --upgrade --no-cache-dir \
+    (python -m pip install --upgrade --no-cache-dir \
         lxml \
         idna \
         python-dotenv \
@@ -197,14 +197,16 @@ RUN python -m pip install --upgrade pip setuptools==82.0.0 wheel \
         cryptography>=48.0.1 \
         bleach>=6.4.0 \
         pygments>=2.20.0 \
-        pyjwt || true && \
+        pyjwt || true) && \
     (python -m pip uninstall -y jupyter jupyter-server jupyterlab notebook nbconvert mistune pyopenssl jaraco jaraco-context jaraco.context jaraco.classes jaraco.functools || true) && \
     rm -rf /opt/conda/pkgs/* && \
     rm -f /opt/conda/lib/python3.10/ensurepip/_bundled/pip-23.0.1-py3-none-any.whl && \
     rm -rf /usr/lib/google-cloud-sdk/platform/bundledpythonunix && \
     find /opt/conda -name "*.tar.bz2" -type f -delete || true && \
     find /opt/conda -name "*.conda" -type f -delete || true && \
-    find /root/.cache -type f -delete || true
+    find /root/.cache -type f -delete || true && \
+    echo "/opt/conda/lib" > /etc/ld.so.conf.d/00-conda.conf && \
+    ldconfig
 
 RUN echo "Installed python packages:\n" && python -m pip list && \
     echo "Setuptools version:" && python -c "import setuptools; print(setuptools.__version__)"
