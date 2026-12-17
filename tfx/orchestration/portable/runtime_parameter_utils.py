@@ -171,7 +171,7 @@ def substitute_runtime_parameter(
         parameters.update(
             substitute_runtime_parameter(sub_message[key], parameter_bindings))
     # Evaluates every entry in a list.
-    elif field.label == descriptor.FieldDescriptor.LABEL_REPEATED:
+    elif field.is_repeated:
       for element in sub_message:
         parameters.update(
             substitute_runtime_parameter(element, parameter_bindings))
