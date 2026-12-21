@@ -29,7 +29,7 @@ which javac || true
 readlink -f /usr/bin/javac || true
 export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:/bin/javac::")
 echo "DEBUG: JAVA_HOME is set to: $JAVA_HOME"
-pip install numpy==1.26.4
+pip install numpy==2.1.3
 export TFX_DEPENDENCY_SELECTOR=UNCONSTRAINED
 CFLAGS=$(python-config --cflags) python setup.py bdist_wheel
 
