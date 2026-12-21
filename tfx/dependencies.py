@@ -89,7 +89,7 @@ def make_required_install_packages():
         "grpcio>=1.28.1,<2",
         "keras-tuner>=1.0.4,<2,!=1.4.0,!=1.4.1",
         "kubernetes>=10.0.1,<27",
-        "numpy>=1.16,<3",
+        "numpy>=2.0,<3",
         "pyarrow>=10,<19; python_version < '3.13'",
         "pyarrow>=18,<19; python_version == '3.13'",
         "pyarrow>=22; python_version >= '3.14'",
@@ -219,13 +219,7 @@ def make_extra_packages_flax():
     # Packages needed for the flax example.
     # Required for the experimental tfx/examples using Flax, e.g.,
     # tfx/examples/penguin.
-    return [
-        # TODO(b/324157691): Upgrade jax once we upgrade TF version.
-        "jax<0.4.24; python_version < '3.13'",
-        "jaxlib<0.4.24; python_version < '3.13'",
-        "flax<1; python_version < '3.13'",
-        "optax<1; python_version < '3.13'",
-    ]
+    return []
 
 
 def make_extra_packages_examples():
