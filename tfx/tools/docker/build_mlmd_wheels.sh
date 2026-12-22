@@ -5,7 +5,7 @@ set -ex
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BUILD_DIR="/tmp/mlmd_build"
 MLMD_REPO="https://github.com/google/ml-metadata/"
-MLMD_TAG="r1.21.0"
+MLMD_TAG="r1.22.0"
 OUTPUT_DIR="${1:-.}"
 
 echo "Creating build directory..."
@@ -29,7 +29,7 @@ which javac || true
 readlink -f /usr/bin/javac || true
 export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:/bin/javac::")
 echo "DEBUG: JAVA_HOME is set to: $JAVA_HOME"
-pip install numpy==1.26.4
+pip install numpy==2.1.3
 export TFX_DEPENDENCY_SELECTOR=UNCONSTRAINED
 CFLAGS=$(python-config --cflags) python setup.py bdist_wheel
 

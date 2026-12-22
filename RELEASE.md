@@ -2,7 +2,7 @@
 
 ## Major Features and Improvements
 
-*   N/A
+*   Added support for Python 3.14.
 
 ## Breaking Changes
 
@@ -26,7 +26,11 @@
 
 ## Dependency Updates
 
-*   N/A
+*   Depends on `tensorflow>=2.22.0,<2.23`, `tensorboard>=2.22.0,<2.23.0`, and `tensorflow-serving-api>=2.22.0,<2.23`.
+*   Depends on `ml-metadata>=1.22.0,<1.23.0`, `tfx-bsl>=1.22.0,<1.23.0`, `tensorflow-data-validation>=1.22.0,<1.23.0`, `tensorflow-transform>=1.22.0,<1.23.0`, `tensorflow-model-analysis>=0.53.0,<0.54.0`, and `struct2tensor>=0.53.0,<0.54.0`.
+*   Depends on `protobuf>=6.31.1,<8.0.0`, `absl-py>=0.9,<3.0.0`, and `numpy>=2.0,<3`.
+*   Dropped the optional `flax` extra (`jax`/`jaxlib`/`flax`/`optax`) due to NumPy 1.x C-API incompatibility with TensorFlow `2.22.0`.
+*   Updated `WORKSPACE` to TensorFlow `2.22.0` (`bazel_skylib 1.9.0`, `rules_cc 0.2.20`, `requirements_lock_3_14.txt`).
 
 ## Documentation Updates
 

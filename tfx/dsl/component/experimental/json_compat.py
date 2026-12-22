@@ -46,7 +46,7 @@ def is_json_compatible(
   """
   def check(typehint: Any, not_primitive: bool = True) -> bool:
     origin = _convert_typing_to_builtin(typehint)
-    args = getattr(typehint, '__args__', None)
+    args = get_args(typehint)
     if origin is dict or origin is list or origin is Union:
 
     # Starting from Python 3.9 Dict won't have default args (~KT, ~VT)

@@ -219,7 +219,7 @@ class MakeProtoPlaceholder(Generic[_T], placeholder_base.Placeholder):
         if entry_value is not None:
           entries.append((entry_key, entry_value))
       return placeholder_base.make_dict(entries)
-    elif descriptor.label == descriptor_lib.FieldDescriptor.LABEL_REPEATED:
+    elif descriptor.is_repeated:
       if value is None or isinstance(value, placeholder_base.Placeholder):
         return value  # pytype: disable=bad-return-type
       if not isinstance(value, list):
@@ -243,7 +243,7 @@ class MakeProtoPlaceholder(Generic[_T], placeholder_base.Placeholder):
       value: _InputValues,
   ) -> Optional[placeholder_base.ValueLikeType]:
     if value is None:
-      if descriptor.label == descriptor_lib.FieldDescriptor.LABEL_OPTIONAL:
+      if not descriptor.is_repeated and not descriptor.is_required:
         return None
       raise ValueError(
           f'Expected value for non-optional field {field_name}, got None.'

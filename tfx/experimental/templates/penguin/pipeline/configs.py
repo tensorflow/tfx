@@ -16,7 +16,7 @@
 This file defines environments for a TFX penguin pipeline.
 """
 
-import os  # pylint: disable=unused-import
+import os  # pylint: disable=unused-import  # noqa: F401
 
 # TODO(b/149347293): Move more TFX CLI flags into python configuration.
 
@@ -31,6 +31,7 @@ try:
   import google.auth  # pylint: disable=g-import-not-at-top  # pytype: disable=import-error
   try:
     _, GOOGLE_CLOUD_PROJECT = google.auth.default()
+    GOOGLE_CLOUD_PROJECT = GOOGLE_CLOUD_PROJECT or ''
   except google.auth.exceptions.DefaultCredentialsError:
     GOOGLE_CLOUD_PROJECT = ''
 except ImportError:
