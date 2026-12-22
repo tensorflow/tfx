@@ -1,8 +1,9 @@
-# Current Version (Still in Development)
+# Version 1.22.0
 
 ## Major Features and Improvements
 
-*   Added support for Python 3.14.
+*   Added support for Python 3.14 (supporting Python 3.10–3.14).
+*   Added experimental `FilterComponent` for row-level example filtering.
 
 ## Breaking Changes
 
@@ -22,7 +23,12 @@
 
 ## Bug Fixes and Other Changes
 
-*   N/A
+*   Replaced removed `FieldDescriptor.label` usages with `.is_repeated` / `.is_required` in `proto_placeholder.py`, `placeholder_utils.py`, and `runtime_parameter_utils.py` for Protobuf 7.x compatibility.
+*   Switched `getattr(typehint, '__args__', None)` to `typing.get_args(typehint)` in `json_compat.py` for Python 3.14 `Union` compatibility.
+*   Guarded `None` `GOOGLE_CLOUD_PROJECT` values returned by `google.auth.default()` in the penguin and taxi pipeline template `configs.py`.
+*   Migrated `gsutil` usages to `gcloud storage`.
+*   Updated Docker build scripts and `Dockerfile` for the `1.22.0` / `0.53.0` sibling releases (`numpy==2.1.3` for C++ wheel builds, `/etc/ld.so.conf.d/00-conda.conf` + `ldconfig`, and shell precedence fix for post-install steps).
+*   Hardened GitHub Actions workflows (`pypa/gh-action-pypi-publish` `v1.14.3`, pinned SHAs, and scoped permissions).
 
 ## Dependency Updates
 
@@ -30,7 +36,7 @@
 *   Depends on `ml-metadata>=1.22.0,<1.23.0`, `tfx-bsl>=1.22.0,<1.23.0`, `tensorflow-data-validation>=1.22.0,<1.23.0`, `tensorflow-transform>=1.22.0,<1.23.0`, `tensorflow-model-analysis>=0.53.0,<0.54.0`, and `struct2tensor>=0.53.0,<0.54.0`.
 *   Depends on `protobuf>=6.31.1,<8.0.0`, `absl-py>=0.9,<3.0.0`, and `numpy>=2.0,<3`.
 *   Dropped the optional `flax` extra (`jax`/`jaxlib`/`flax`/`optax`) due to NumPy 1.x C-API incompatibility with TensorFlow `2.22.0`.
-*   Updated `WORKSPACE` to TensorFlow `2.22.0` (`bazel_skylib 1.9.0`, `rules_cc 0.2.20`, `requirements_lock_3_14.txt`).
+*   Updated `WORKSPACE` and `tfx/workspace.bzl` for TensorFlow `2.22.0` (`bazel_skylib 1.9.0`, `bazel_features 1.25.0`, `rules_cc 0.2.20`, and `r1.22.0` MLMD/TFMD branches).
 
 ## Documentation Updates
 
