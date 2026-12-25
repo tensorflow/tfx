@@ -280,7 +280,7 @@ ptyprocess==0.7.0
 pyarrow==18.1.0; python_version < '3.14'
 pyarrow==22.0.0; python_version >= '3.14'
 pyarrow-hotfix==0.6
-pyasn1==0.6.1
+pyasn1==0.6.5
 pyasn1_modules==0.4.1
 pybind11==2.13.6
 pycparser==2.22
